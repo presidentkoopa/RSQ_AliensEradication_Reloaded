@@ -1,10 +1,10 @@
 # ATTIC: removed docs (history, NOT instructions)
 
 These files were taken out of the tree because the code had moved past them. Do not follow them.
-Read one only to learn history: `git fetch origin attic/2026-12-07` then `git show origin/attic/2026-12-07:<path>`
+Read one only to learn history: `git show f615961a4b:<path>` (the commit just before the removal; it is in this branch's history)
 (locally: `git show attic/2026-12-07:<path>`).
 
-## 2026-12-07 (branch `attic/2026-12-07`, from f615961a4b)
+## 2026-12-07 (from f615961a4b)
 
 - `docs/HANDOFF_2026-10-24.md` (189 lines): dated handoff. Its "pick up here" list is done (the spine read by loader.zs and melee.zs, crush reachability, the four-condition punch, sounds off the chest; commits 1ee0cd2, 705ee46). Rulings and traps copied to HANDOFF.md.
 - `docs/HANDOFF_2026-11-08_hands_from_cards.md` (37 lines): dated handoff for work that landed in 32fe9d3, 6a08039, cbe7626. Rulings (table from the fitters, never hand-edited; smartgun last, by hand) and the open launcher-pump hand copied to HANDOFF.md.
