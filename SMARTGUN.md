@@ -36,16 +36,18 @@ switch rather than easing, so it never tilts the gun you switched *to*.
 A gun that points at a target and shoots straight ahead is worse than one that
 does not point.
 
-`SmartgunTracer` lives in the base Aliens Eradication pk3, which this addon
-does not include. It is therefore neither subclassed nor replaced: guessing a
-projectile's damage and speed in order to re-declare it would be inventing
-gameplay. Instead each round is marked by class name as it spawns and steered
-afterwards, which needs nothing from the base pk3 and works whatever that
-class turns out to be. The projectile stays exactly as the set ships it.
+`SmartgunTracer` lives in the base Aliens Eradication pk3, and it already
+tracks: the TC declares it `+SEEKERMISSILE +SCREENSEEKER` and runs
+`A_SeekerMissile(179, 180, SMF_LOOK|SMF_PRECISE, 256, 10)` itself. So this pack
+does not steer the rounds. `AE_SmartHandler.WorldThingSpawned`
+(`zscript/rsq/smartgun.zs`) catches each `SmartgunTracer` / `SmartgunTracer2`
+by class name as it spawns and sets its `tracer` to the gun's own lock, before
+it moves. The round then follows the target the gun is aimed at instead of
+picking one of its own, and the gimbal and the round agree. The projectile is
+used exactly as the TC ships it.
 
-The steer is weak and capped — `ae_smartturn`, 6 degrees a tic. A smart round
-nudges; a homing missile removes the shooting. At the default a round pulls
-about a body's width across a room.
+An earlier version nudged each round's velocity (`ae_smartturn`). Two things
+steering one round fight each other, so it was removed (`CVARINFO.ae`).
 
 ## The lock-on, restored
 
@@ -57,18 +59,23 @@ runs the check the labels were written for; 0 restores shipped behaviour.
 
 ## Switches
 
-- `ae_smartlock` — the gun's own lock-on (default on)
-- `ae_gimbal` — the harness swing (default on)
-- `ae_gimbal_flip` — negate the yaw. The engine mirrors the left controller and
+- `ae_smartlock`: the gun's own lock-on (default on). Off = shipped behaviour,
+  the gun fires as though always locked.
+- `ae_gimbal`: the harness swing (default on)
+- `ae_gimbal_flip`: negate the yaw. The engine mirrors the left controller and
   the sign could not be confirmed without a headset. If the gun leans *away*
   from targets, set this.
-- `ae_smartturn` — degrees a tic a round may turn (default 6, 0 = off)
-- `ae_handswitch` — flick the selector on the receiver with the off hand
-  instead of pressing alt-fire
+- `ae_handswitch`: flick the selector on the receiver with the off hand
+  instead of pressing alt-fire (default on). Only the smartguns have a
+  selector surface on the mesh (`zscript/rsq/switch.zs`).
 
-## Untested
+The first three are on the **Smartgun Options** page; `ae_handswitch` is "Hand
+Fire Selector" on the main page.
 
-None of this has run in an engine. The geometry and the name-level consistency
-are checked by `tf/check_pack.py` and `tf/check_reload.py`; the feel is not.
-The yaw sign and the gimbal limits are the two things most likely to want
+## Not yet seen
+
+The smartgun's magazine reload has run in the playsim harness
+(DROP, EMPTY, CARRY, INSERT, DONE; SmartLoaded 0 to 150). The gimbal, the lock,
+the round tracking and the selector have not been looked at in a headset. The
+yaw sign and the gimbal limits are the two things most likely to want
 adjusting on first sight.
